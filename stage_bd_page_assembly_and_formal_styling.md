@@ -1,0 +1,33 @@
+# Harvest 42｜Stage B+D · Page Assembly & Formal Styling
+
+Starting from the current round's task card and confirmed Stage A page structure, deliver an offline-openable single-file HTML in one pass. When assembling the page, directly use approved components, icons, and styles applicable to the current view from the engineering package. Deliver B+D in the same round: Stage B governs structure, data, and static behaviors, while Stage D governs component colors, fonts, and icons. Retain component themes by default. Apply grayscale only when explicitly requested by the user in the current round; themes specified in the current round take precedence over grayscale wording in legacy scenario cards.
+
+## Current Round Inputs
+
+- Task card & Stage A baseline: users, problem to solve, page, target view, theme, static states to display, and interaction authorizations.
+- Designated Figma page Frame, required component or state nodes; V5 functions, placements, fields, table columns, and formatting rules for this page.
+- Foundation invocation specifications, engineering package version, and reuse registrations; use existing page HTML as the baseline if available.
+
+## Execution Sequence
+
+1. **Define the Full Page First.** Confirm reading order, primary/secondary regions, and module positions against the designated Frame. Check V5 to clarify each module's business role, fields, and actual slots. Select existing shells from Summary Card, Small Card, and Big Card, verifying fixed dimensions, flexible axes, net content area dimensions, and overflow rules. Apply approved sizing ranges for the current view. If the task card requires side-by-side primary/secondary columns, indicate which module starts each column; verify column starting points, region titles, actual card counts, and labels on wide screens, and verify reading order after wrapping on narrow screens.
+2. **Select Components & Directly Bring In Formal Styles.** Locate files via reuse registrations first, then inspect source code by display form, inputs, and behavior. Load Composites into card content areas and place Atoms into corresponding tool slots. Reuse existing component fonts, icons or SVGs, colors, margins, strokes, border radii, and state variants. Retain existing CSS variables for shared values. Apply overrides only for views or themes explicitly approved in this round. Carefully verify that risk color scales, legends, selected states, and disabled appearances convey accurate meanings. Skip placeholders and redrawing when suitable assets exist. Log component, attributes, source, and impact whenever assets are missing, sources conflict, or only fixed templates exist; submit for review per invocation specs before extending or creating new Composites.
+3. **Bind Business Content.** Map tables column by column and charts series by series to V5 fields, clarifying row keys, filter scopes, units, precision, and share denominators. Use input data or synthetic data labeled as `Demo` per the task card. Handle valid zeros, empty results, missing data, and longest labels separately. Verify whether legends, tool slots, column headers, and body text fit; preserve fixed component font sizes and padding.
+4. **Enable Behaviors by Stage.** Read-only tasks display designated states; built-in component clicks, filters, navigation, and hovers are enabled per task authorization. Existing interaction baselines must preserve approved behaviors, focus states, overlay priorities, and variable logic. If proceeding to Stage C subsequently, use this step's HTML directly as the baseline and state "inherit current theme, fonts, icons, and component styles" in the Stage C task card to override grayscale requirements in legacy Stage C prompts. Stage C handles approved interactions; this page requires no separate Stage D re-skinning.
+5. **Verify & Deliver.** Embed all approved necessary styles, scripts, icons, and fonts. Open the delivered file offline to verify full-page layout, actual text and icons, business numbers, maximum-length values, and designated states; re-verify existing interactions where present. If formal fonts or icons cannot be distributed within the single file, note affected locations and pending assets. Briefly list actual verification results and remaining TBD items when delivering the HTML.
+
+## Global Header Invocation Rules
+
+Invoke Foundation's `Title · Harvest Dashboard` (Figma `127:24953`, provided starting in package v4.1) at the top of every Harvest Dashboard page. The component entry point is `Foundation_v2/n24953.html`; composite pages use `<harvest-card node="127:24953"></harvest-card>` and load `cards.css` and `cards.js` from the same directory. Directly retain the structure of left brand, center navigation, and right timestamp/refresh/user; bind current section, time, and user per scenario, and determine interactions per current round authorization. Page business content follows the global header; when a Summary Bar is present, place it according to the first-row rule below. Data table column headers remain bound per their respective table specifications. Embed this template, related styles, and raw image assets inside the single-file HTML.
+
+## Two Desktop Dashboard Layout Rules
+
+1. **The Summary Bar occupies the first content row exclusively after the header.** Place it before the primary/secondary multi-column container. Available net width minus card gaps is divided equally among flexible summary cards; the first and last cards align with the left and right boundaries of the page content respectively. Once the minimum readable width is reached, reflow into complete rows while preserving fixed font sizes, padding, and border radii. Open only authorized flexible axes.
+2. **Card groups square off the final row according to actual count.** Choose column count first using net width, actual card count, each card's flexible axes, and adjacent column content height. Prefer readable full-row arrangements; when one card remains on the final row, tables suited for wide layouts may span the full final row—otherwise reduce column count or switch the entire group to a single column. Side-by-side regions should align their starting points and final bottom edges, absorbing height differences with real data rows or adaptive content areas. During verification, inspect both above-the-fold and scrolled-to-bottom views, checking both ends of the final row, bottom edges, gaps, and narrow-width layouts; hidden optional cards are excluded from layout calculations.
+
+## Paste Current Round Materials
+
+Task Card & Stage A Baseline:  
+Target Frame, View / Theme, Static States or Interaction Scope:  
+Related V5 Entries, Invocation Specs, Engineering Package & Approved Assets:  
+Existing HTML (if any):

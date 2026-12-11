@@ -1,0 +1,30 @@
+# Scenario 1｜Weekly Operational Quality Review · Stage B+D
+Before weekly review meetings, Operational Quality Leads and Team Supervisors view the same weekly report on standard office computers to decide offline which team and process to review first. Deliver an offline-openable, light-themed, read-only HTML file. Stage B defines structure and static states, while Stage D brings in Foundation card, chart, and icon color palettes within the same build; risk badges display both text and Demo status colors, showing a normal loaded state. The page header indicates `Demo` and the full week range.
+
+## Data & Permissions
+This page generates a synthetic ledger containing exactly 240 items after deduplication by `eventId`. Each item has exactly one first-discovery source (mutually exclusive choice among Internal Interception, External Discovery, and Customer Discovery), one `teamId`, one primary process `groupId/groupName`, and one `eventDate`, covering six teams and at least eight processes. Retain `eventTitle`, `impactBand`, `urgencyBand`, and `riskLevel`. Team and date are supplementary Demo fields for this page. Risk levels and urgency flags are explicitly provided by the synthetic ledger; production grading rules, real permissions, and refresh cycles await business confirmation.
+V5 provides presentation specifications, field definitions, and original rule provenance. All static results are generated from and share the exact same ledger. Filter slots display current conditions only, do not subscribe to `filter-change`, and do not alter page data upon click.
+
+## Page Composition & Data Binding
+Page `SCN-03` / `OUT-03`; layout follows the primary + secondary area reading order from architecture draft `49:4623`. The English identifiers below are instance IDs for this page. V5 source Slots are for traceability only; new instances on this page must not be falsely registered as formal V5 Slots.
+| Question / Offline Action | V5 Source | Page Position, Component & Inputs |
+| --- | --- | --- |
+| Which risks were only discovered externally? Review corresponding sources and processes first | F-019, PL-019-01, C-STAT1 information structure | `summary-internal` / `summary-external` / `summary-customer` beneath page header. One standard Summary Card per source, selecting V4's `106:19775` (title, primary value, four label-value pairs) as this page's candidate. Title = source, primary value = item count for that source, four items = share of full week, counts of top two processes within that source, and sum of remaining processes. Share denominator is always `240`, and the three card counts sum to `240`. Process ties are sorted by name. |
+| Which teams and risk levels merit priority inspection? Review specific events | F-018, PL-018-02, TBL-018 | First table in primary area `event-detail-table`. Borrows four event table columns: `Event`, `Impact`, `Urgency`, `Risk Level`; row key `eventId`. All `240` weekly items are inspectable. No prior matrix cell selection is required on this page. Removing matrix linking falls within this page's read-only scope. |
+| Which processes have the most issues? Select review targets | F-020, PL-020-02, TBL-020 | Second table in primary area `process-ranking-table`. Aggregates by `groupId`, displaying `Process=groupName`, `Period`, `Issues=event count`; sorted by count descending, ties by name. Process counts sum to `240`. |
+Both tables use the Big Card category; `T1` header + `Body 2` serves as the design basis. V4's `106:19492` is the large table shell candidate, and `106:19138` is the table body template. Build semantic tables using the fields above with fixed column headers, independently scrolling table bodies, and ellipsis truncation with preserved full text for long names. Register as page adaptations; hardcoded sample values from templates must not enter the weekly report.
+
+Each item in the secondary area uses the full S2 shell `106:19535`. The chart nodes below serve as style references; compute values from the same weekly dataset during build and render within actual net slots.
+| Page Instance | Content / Reference Node | Calculation |
+| --- | --- | --- |
+| `team-issue-count` | Column chart `106:18343` | Count by `teamId`; six teams sum to `240` |
+| `exposure-process-share` | Donut chart `106:18883` | Count by primary process within the External + Customer discovery subset; share denominator is subset count |
+| `high-risk-process-rank` | Bar chart `106:18423` | Demo `High` only, sorted descending by primary process count |
+| `daily-issue-trend` | Line chart `106:18275` | Aggregate across 7 days by `eventDate`, including valid zeros; 7-day total sums to `240` |
+| `urgent-team-summary` | Compact table `106:19827` | Urgent items per team / total items for that team; display "—" when denominator is zero |
+The sixth slot `optional-support` is empty by default. The five items above are secondary observations for this page and do not alter V5 functional selection. If charts are not yet verified to fit inside the `376×138` net slot, retain equal-sized themed placeholders and document the gap.
+
+## Page Adaptation & Verification
+This page permits the shells of the three source summary cards, as well as the shell and table columns of `urgent-team-summary`, to stretch according to available width. All other fixed properties follow Foundation rules. Execute layout and cross-width verification per `Harvest_Stage_BD_Prompt.md`.
+
+Verify that the three source summaries, team counts, 7-day trend, and process rankings each sum to `240` items; inspect share denominators for the External & Customer discovery subset, urgent ratios across all six teams, and reachability of all `240` events. Verify fixed column headers, local scrolling, and full-text access for long labels on both primary tables. Production approvals and formal sizing ranges will be verified separately.
